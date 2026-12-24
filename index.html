@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Call: call the pit stops in a real Grand Prix</title>
+<meta name="description" content="Pick a real race and a driver, then choose when to stop and which tyre to take. About 90 seconds a race.">
+<meta name="theme-color" content="#e3e8e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14191b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317191a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f2c230' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js" onerror="document.getElementById('status').textContent='The game could not load. Check your connection and reload the page.'"></script>
+</head>
+<body>
+<header class="top"><span class="mark">Box Call</span><button id="leave" class="quiet" hidden>Leave race</button></header>
+
+<main>
+  <p id="status" role="status">Loading the races…</p>
+  <button id="retry" hidden>Try again</button>
+  <noscript>Box Call needs JavaScript to run.</noscript>
+
+  <section id="pick" hidden>
+    <div class="intro">
+      <h1 tabindex="-1">You call the pit stops</h1>
+      <p>Take one driver through a real Grand Prix. You choose when to stop and which tyre goes on. A race takes about 90 seconds.</p>
+    </div>
+    <div class="card">
+      <div class="card-text">
+        <p id="pick-tag" class="tag"></p>
+        <h2 id="pick-name" tabindex="-1"></h2>
+        <p id="pick-facts"></p>
+        <button id="start" class="main"></button>
+      </div>
+      <svg id="outline" role="img" preserveAspectRatio="xMidYMid meet"><polygon/></svg>
+    </div>
+    <fieldset><legend>Choose your driver</legend><div id="drivers"></div></fieldset>
+    <h2>Choose another race</h2>
+    <div id="races"></div>
+  </section>
+
+  <section id="race" hidden>
+    <h1 id="race-name" tabindex="-1"></h1>
+    <div class="board">
+      <p><span class="k">Lap</span> <b id="lap"></b><span id="laps"></span></p>
+      <p><span class="k" id="who"></span> <b id="pos"></b></p>
+      <p id="flag" hidden>Safety car</p>
+    </div>
+    <div id="bar" aria-hidden="true"></div>
+    <p id="stints" class="sr"></p>
+
+    <div class="wall">
+      <h2 class="sr">Pit wall</h2>
+      <p id="mine"></p>
+      <p id="rejoin"></p>
+      <div id="tyres" role="group" aria-label="Stop at the end of this lap for"></div>
+      <div class="row">
+        <button id="play" class="main"></button>
+        <button id="cancel" disabled>Cancel<span class="sr"> stop</span></button>
+        <fieldset class="speed"><legend class="sr">Speed</legend>
+          <label><input type="radio" name="speed" value="1" checked><span>1x</span></label>
+          <label><input type="radio" name="speed" value="2"><span>2x</span></label>
+          <label><input type="radio" name="speed" value="4"><span>4x</span></label>
+        </fieldset>
+        <button id="skip" hidden>Skip to the flag</button>
+      </div>
+      <div id="alert" role="alert"></div>
+      <p id="say" role="status"></p>
+      <p id="rule"></p>
+    </div>
+
+    <canvas id="map" role="img"></canvas>
+
+    <div class="order">
+      <h2>Live order</h2>
+      <table>
+        <thead><tr><th scope="col"><span class="sr">Place</span></th><th scope="col">Driver</th><th scope="col" class="lead">To leader</th><th scope="col">To you</th><th scope="col">Tyre, laps old</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <label class="keys"><input type="checkbox" id="keys" checked> <span>Keyboard: <kbd>S</kbd> <kbd>M</kbd> <kbd>H</kbd> book a stop, <kbd>C</kbd> cancel, <kbd>P</kbd> pause, <kbd>1</kbd> <kbd>2</kbd> <kbd>4</kbd> speed</span></label>
+    <p id="tell" class="sr" role="status"></p>
+  </section>
+
+  <section id="result" aria-label="Debrief" hidden><div id="debrief"></div></section>
+</main>
+
+<footer>Unofficial fan project, not affiliated with Formula 1. The other cars drive the race they really drove, so they don't react to you.</footer>
+</body>
+</html>
